@@ -1,6 +1,8 @@
 import icons from 'url:../img/icons.svg';
 export const state = {
   recipe: {},
+  search: {},
+  bookmarks: [],
 };
 export const loadRecipe = async function (hash) {
   const response = await fetch(
@@ -37,7 +39,7 @@ export const loadRecipe = async function (hash) {
   // console.log(recipe.ingredients);
 };
 export const renderRecipe = async function (recipe) {
-  return  ` 
+  return ` 
               <figure class="recipe__fig">
                 <img src="${recipe?.image_url}" alt="${recipe?.title}" class="recipe__img" />
                 <h1 class="recipe__title">
