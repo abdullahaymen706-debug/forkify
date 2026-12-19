@@ -1,7 +1,8 @@
 import * as model from './model.js';
-import icons from 'url:../img/icons.svg';
 import 'core-js/stable';
 import 'regenerator-runtime';
+import recipeView from './views/recipeView.js';
+import recipeView from './views/recipeView.js';
 // import { fround } from 'core-js/core/number';
 const recipeContainer = document.querySelector('.recipe');
 const message = document.querySelector('.recipe .message');
@@ -12,48 +13,28 @@ const timeout = function (s) {
     }, s * 1000);
   });
 };
-// Function Adding Spinner
-const renderSpinner = function (parentEl) {
-  const markup = `
-  <div class = "spinner"> 
-    <svg>
-      <use href="${icons}#icon-loader"></use>
-    </svg>
- </div>
- `;
-  parentEl.insertAdjacentHTML('afterbegin', markup);
-};
-// Function Clearing Spinner
-const clearSpinner = function () {
-  const spinner = document.querySelector('.spinner');
-  // if Exist => Remove it
-  if (spinner) spinner.remove();
-};
 // ===================================
-const showRecipe = async function () {
+const controlRecipes = async function () {
   try {
     const hash = window.location.hash.slice(1);
-    // Copy The Current Hash [After (#)]
-    console.log(hash);
+    // // Copy The Current Hash [After (#)]
+    // console.log(hash);
     // NOT Exist Hash => Main Page
     if (!hash) return;
-    renderSpinner(recipeContainer);
+    // Calling Function (renderSpinner)
+    recipeView.renderSpinner();
     // 1] Loading Recipe
     await model.loadRecipe(hash);
-    // must [await] => To isn't Promise
-    const { recipe } = model.state;
-    // // Must Call The [state] by [model file]
+    // 1- must [await] => To isn't Promise
+    // 2- must Call The [state] by [model file]
     // ===================================================
     // 2] Rendering Recipe =>
-   const markup = await model.renderRecipe(recipe);
-    // IN One Line Solve the Problem
-    recipeContainer.innerHTML = '';
-    recipeContainer.insertAdjacentHTML('afterbegin', markup);
+    recipeView.render(model.state.recipe);
     message.remove();
   } catch (error) {
     alert(error); // ReferenceError: Cannot access 'data' before initialization
-  } finally {
-    clearSpinner();
   }
 };
-['hashchange', 'load'].forEach(ev => window.addEventListener(ev, showRecipe));
+['hashchange', 'load'].forEach(ev =>
+  window.addEventListener(ev, controlRecipes),
+);
