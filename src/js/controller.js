@@ -2,7 +2,6 @@ import * as model from './model.js';
 import 'core-js/stable';
 import 'regenerator-runtime';
 import recipeView from './views/recipeView.js';
-const recipeContainer = document.querySelector('.recipe');
 const message = document.querySelector('.recipe .message');
 // ===================================
 const controlRecipes = async function () {
@@ -23,7 +22,7 @@ const controlRecipes = async function () {
     recipeView.render(model.state.recipe);
     message.remove();
   } catch (error) {
-    alert(error); // ReferenceError: Cannot access 'data' before initialization
+    recipeView.renderError(`We couldn't find recipe, Please try another one!`);
   }
 };
 const init = function () {

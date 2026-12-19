@@ -20,7 +20,8 @@ export const loadRecipe = async function (hash) {
       id: recipe.id,
     };
   } catch (err) {
-    throw err ;
+    console.error(`${err} 💣💣💣💣`);
+    throw err;
   }
   /*
         => recipes : is Array of Objects <=
