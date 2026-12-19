@@ -1,3 +1,5 @@
+import { getJSON } from './helpers.js';
+import { API_URL } from './config.js';
 export const state = {
   recipe: {},
   search: {},
@@ -5,12 +7,7 @@ export const state = {
 };
 export const loadRecipe = async function (hash) {
   try {
-    const response = await fetch(
-      `https://forkify-api.jonas.io/api/v2/recipes/${hash}`,
-    );
-    const data = await response.json();
-
-    if (!response.ok) throw new Error(`${data.message} (${response.status})`);
+    const data = await getJSON(`${API_URL}/${hash}`);
     const { recipe } = data.data;
     state.recipe = {
       publisher: recipe.publisher,

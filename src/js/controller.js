@@ -2,8 +2,6 @@ import * as model from './model.js';
 import 'core-js/stable';
 import 'regenerator-runtime';
 import recipeView from './views/recipeView.js';
-import recipeView from './views/recipeView.js';
-// import { fround } from 'core-js/core/number';
 const recipeContainer = document.querySelector('.recipe');
 const message = document.querySelector('.recipe .message');
 const timeout = function (s) {
