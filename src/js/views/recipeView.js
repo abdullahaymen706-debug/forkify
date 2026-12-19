@@ -24,7 +24,9 @@ class RecipeView {
     this.#parentElement.innerHTML = '';
     this.#parentElement.insertAdjacentHTML('afterbegin', markup);
   }
-  addHandlerRender() {}
+  addHandlerRender(handle) {
+    ['hashchange', 'load'].forEach(ev => window.addEventListener(ev, handle));
+  }
   #generateMarkup() {
     return ` 
               <figure class="recipe__fig">

@@ -26,6 +26,8 @@ const controlRecipes = async function () {
     alert(error); // ReferenceError: Cannot access 'data' before initialization
   }
 };
-['hashchange', 'load'].forEach(ev =>
-  window.addEventListener(ev, controlRecipes),
-);
+const init = function () {
+  recipeView.addHandlerRender(controlRecipes);
+  // Pass Subscriber as [Argument]
+};
+init();
