@@ -5,23 +5,27 @@ export const state = {
   bookmarks: [],
 };
 export const loadRecipe = async function (hash) {
-  const response = await fetch(
-    `https://forkify-api.jonas.io/api/v2/recipes/${hash}`,
-  );
-  const data = await response.json();
+  try {
+    const response = await fetch(
+      `https://forkify-api.jonas.io/api/v2/recipes/${hash}`,
+    );
+    const data = await response.json();
 
-  if (!response.ok) throw new Error(`${data.message} (${response.status})`);
-  const { recipe } = data.data;
-  state.recipe = {
-    publisher: recipe.publisher,
-    ingredients: recipe.ingredients,
-    source_url: recipe.source_url,
-    image_url: recipe.image_url,
-    title: recipe.title,
-    servings: recipe.servings,
-    cooking_time: recipe.cooking_time,
-    id: recipe.id,
-  };
+    if (!response.ok) throw new Error(`${data.message} (${response.status})`);
+    const { recipe } = data.data;
+    state.recipe = {
+      publisher: recipe.publisher,
+      ingredients: recipe.ingredients,
+      source_url: recipe.source_url,
+      image_url: recipe.image_url,
+      title: recipe.title,
+      servings: recipe.servings,
+      cooking_time: recipe.cooking_time,
+      id: recipe.id,
+    };
+  } catch (err) {
+    alert(err);
+  }
   /*
         => recipes : is Array of Objects <=
         => recipe : is Object <=
