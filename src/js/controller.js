@@ -2,7 +2,8 @@ import * as model from './model.js';
 import 'core-js/stable';
 import 'regenerator-runtime';
 import recipeView from './views/recipeView.js';
-const message = document.querySelector('.recipe .message');
+import searchView from './views/searchView.js';
+// [searchView] this is Object From the Class
 // ===================================
 const controlRecipes = async function () {
   try {
@@ -20,13 +21,30 @@ const controlRecipes = async function () {
     // ===================================================
     // 2] Rendering Recipe =>
     recipeView.render(model.state.recipe);
-    message.remove();
   } catch (error) {
     recipeView.renderError(`We couldn't find recipe, Please try another one!`);
   }
 };
+// Search
+const controlSearchResults = async function () {
+  try {
+    // 1) Get Search Query
+    const query = searchView.getQuery();
+    if (!query) return;
+    // 2) Loading Search Results
+    await model.loadSearchResults(query);
+    // 3) Render Results
+    
+  } catch (err) {
+    console.error(err);
+    throw err;
+  }
+};
+
 const init = function () {
   recipeView.addHandlerRender(controlRecipes);
   // Pass Subscriber as [Argument]
+  searchView.addHandlerSearch(controlSearchResults);
+  // Pass controlSearching as [Argument]
 };
 init();

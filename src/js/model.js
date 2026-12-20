@@ -2,12 +2,15 @@ import { getJSON } from './helpers.js';
 import { API_URL } from './config.js';
 export const state = {
   recipe: {},
-  search: {},
+  search: {
+    query: '',
+    results: [],
+  },
   bookmarks: [],
 };
 export const loadRecipe = async function (hash) {
   try {
-    const data = await getJSON(`${API_URL}/${hash}`);
+    const data = await getJSON(`${API_URL}${hash}`);
     const { recipe } = data.data;
     state.recipe = {
       publisher: recipe.publisher,
@@ -35,7 +38,26 @@ export const loadRecipe = async function (hash) {
   /*
         console.log(arrayTitle);
         for (let i = 0; i < arrayTitle.length; i++)
-          console.log(`${i + 1} / ${arrayTitle[i]}`); */
+        console.log(`${i + 1} / ${arrayTitle[i]}`); */
   // Convert Type  recipe  To Object Instead of Array
   // console.log(recipe.ingredients);
+};
+export const loadSearchResults = async function (query) {
+  try {
+    state.search.query = query;
+    const data = await getJSON(`${API_URL}?search=${query}`);
+    console.log(data);
+    state.search.results = data.data.recipes.map(rec => {
+      return {
+        id: rec.id,
+        title: rec.title,
+        publisher: rec.publisher,
+        image_url: rec.image_url,
+      };
+    });
+    console.log(state.search.results);
+  } catch (err) {
+    console.log(`${err} 💣💣`);
+    throw err;
+  }
 };
