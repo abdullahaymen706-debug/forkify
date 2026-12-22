@@ -7,7 +7,7 @@ class RecipeView extends View {
   addHandlerRender(handler) {
     ['hashchange', 'load'].forEach(ev => window.addEventListener(ev, handler));
   }
-  generateMarkup() {
+  _generateMarkup() {
     return ` 
               <figure class="recipe__fig">
                 <img src="${this.data?.image_url}" alt="${this.data?.title}" class="recipe__img" />

@@ -5,9 +5,17 @@ export default class View {
   render(data) {
     this.data = data;
     numberResults.style.display = 'none';
-    const markup = this.generateMarkup(); // This is called [Function Call]
+    const markup = this._generateMarkup();
+    // It refers to the Object from [ ResultsView ] because (this)
     this.clear(); // To Clear The Spinner when Get Page
     this.parentElement.insertAdjacentHTML('afterbegin', markup);
+  }
+  renderNumResults(num) {
+    numberResults.style.display = 'none';
+    if (num > 0) {
+      numberResults.style.display = 'block';
+      numberResults.textContent = `${num} Results`;
+    }
   }
   clear() {
     this.parentElement.innerHTML = '';
