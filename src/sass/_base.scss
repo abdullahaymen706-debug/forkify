@@ -69,3 +69,16 @@ body {
     border-radius: 0;
   }
 }
+.numberResults {
+  display: none;
+  width: 120px;
+  height: 50px;
+  border-radius: 10px;
+  background-image: linear-gradient(to bottom right, #fbdb89, #f48982);
+  font-size: 22px;
+  text-align: center;
+  padding-top: 8px;
+  font-weight: bolder;
+  color: #f84f3c;
+  transition: transform 0.8s ease;
+}

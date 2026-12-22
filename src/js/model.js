@@ -55,7 +55,7 @@ export const loadSearchResults = async function (query) {
         image_url: rec.image_url,
       };
     });
-    console.log(state.search.results);
+//  state.search.results.length;
   } catch (err) {
     console.log(`${err} 💣💣`);
     throw err;

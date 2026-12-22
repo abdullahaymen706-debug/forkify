@@ -4,6 +4,7 @@ import 'regenerator-runtime';
 import recipeView from './views/recipeView.js';
 import searchView from './views/searchView.js';
 // [searchView] this is Object From the Class
+const numberResults = document.querySelector('.numberResults');
 // ===================================
 const controlRecipes = async function () {
   try {
@@ -33,8 +34,16 @@ const controlSearchResults = async function () {
     if (!query) return;
     // 2) Loading Search Results
     await model.loadSearchResults(query);
+
     // 3) Render Results
-    
+
+    // 4) Appear Number of Results
+    numberResults.style.display = 'none';
+    if (model.state.search.results.length > 0) {
+      numberResults.style.display = 'block';
+      const numResults = model.state.search.results.length;
+      numberResults.textContent = `${numResults} Results`;
+    }
   } catch (err) {
     console.error(err);
     throw err;

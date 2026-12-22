@@ -1,52 +1,18 @@
 import icons from 'url:../../img/icons.svg';
+import View from './View.js';
 import { Fraction } from 'fractional';
-class RecipeView {
-  #parentElement = document.querySelector('.recipe');
-  #data;
+class RecipeView extends View {
+  parentElement = document.querySelector('.recipe');
   errorMessage = `We couldn't find recipe , Please try another one !`;
-  render(data) {
-    this.#data = data;
-    const markup = this.#generateMarkup(); // This is called [Function Call]
-    this.#clear(); // To Clear The Spinner when Get Page
-    this.#parentElement.insertAdjacentHTML('afterbegin', markup);
-  }
-  #clear() {
-    this.#parentElement.innerHTML = '';
-  }
-  renderError(message = this.errorMessage) {
-    const markup = `
-          <div class="error">
-            <div>
-              <svg>
-                <use href="${icons}#icon-alert-triangle"></use>
-              </svg>
-            </div>
-            <p>${message}</p>
-          </div>
-      `;
-    this.#clear();
-    this.#parentElement.insertAdjacentHTML('afterbegin', markup);
-  }
-  renderSpinner() {
-    const markup = `
-    <div class = "spinner"> 
-      <svg>
-      <use href="${icons}#icon-loader"></use>
-      </svg>
-  </div>
- `;
-    this.#clear();
-    this.#parentElement.insertAdjacentHTML('afterbegin', markup);
-  }
   addHandlerRender(handler) {
     ['hashchange', 'load'].forEach(ev => window.addEventListener(ev, handler));
   }
-  #generateMarkup() {
+  generateMarkup() {
     return ` 
               <figure class="recipe__fig">
-                <img src="${this.#data?.image_url}" alt="${this.#data?.title}" class="recipe__img" />
+                <img src="${this.data?.image_url}" alt="${this.data?.title}" class="recipe__img" />
                 <h1 class="recipe__title">
-                  <span>${this.#data?.title}</span>
+                  <span>${this.data?.title}</span>
                 </h1>
               </figure>
 
@@ -55,14 +21,14 @@ class RecipeView {
                   <svg class="recipe__info-icon">
                     <use href="${icons}-clock"></use>
                   </svg>
-                  <span class="recipe__info-data recipe__info-data--minutes">${this.#data?.cooking_time}</span>
+                  <span class="recipe__info-data recipe__info-data--minutes">${this.data?.cooking_time}</span>
                 <span class="recipe__info-text">minutes</span>
                 </div>
                 <div class="recipe__info">
                   <svg class="recipe__info-icon">
                     <use href="${icons}-users"></use>
                   </svg>
-                  <span class="recipe__info-text"><strong>${this.#data?.servings}</strong></span> 
+                  <span class="recipe__info-text"><strong>${this.data?.servings}</strong></span> 
                   <span class="recipe__info-data recipe__info-data--people">&nbsp;&nbsp;servings</span>
 
                   <div class="recipe__info-buttons">
@@ -94,7 +60,7 @@ class RecipeView {
               <div class="recipe__ingredients">
                 <h2 class="heading--2">Recipe ingredients</h2>
                 <ul class="recipe__ingredient-list">
-                ${this.#data?.ingredients
+                ${this.data?.ingredients
                   .map(ingredient => {
                     return `
                   <li class="recipe__ingredient">
@@ -116,12 +82,12 @@ class RecipeView {
                 <h2 class="heading--2">How to cook it</h2>
                 <p class="recipe__directions-text">
                   This recipe was carefully designed and tested by
-               <span class="recipe__publisher">${this.#data?.publisher}</span>. Please check out
+               <span class="recipe__publisher">${this.data?.publisher}</span>. Please check out
                   directions at their website.
                 </p>
                 <a
                   class="btn--small recipe__btn"
-                  href="${this.#data?.source_url}"
+                  href="${this.data?.source_url}"
                   target="_blank"
                 >
                   <span>Directions</span>
