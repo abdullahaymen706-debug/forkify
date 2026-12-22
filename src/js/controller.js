@@ -34,7 +34,6 @@ const controlSearchResults = async function () {
     if (!query) return;
     // 2) Loading Search Results
     await model.loadSearchResults(query);
-
     // 3) Render Results
     resultsView.render(model.state.search.results);
     // 4) Appear Number of Results
@@ -44,6 +43,7 @@ const controlSearchResults = async function () {
     throw err;
   }
 };
+
 
 const init = function () {
   recipeView.addHandlerRender(controlRecipes);
